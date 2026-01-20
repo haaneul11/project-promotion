@@ -1,0 +1,14 @@
+server:
+  port: 8761
+
+spring:
+  application:
+    name: discovery-service
+
+# discovery-service는 자체가 server이기 때문에 client 설정을 false로 설정
+eureka:
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+  server:
+    wait-time-in-ms-when-sync-empty: 0  # 클라이언트가 registry가 비어있는 경우에 지정한 시간 후에 재시도를 하는 설정(여기서는 개발이니까 0으로 설정)
